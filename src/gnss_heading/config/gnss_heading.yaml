@@ -1,0 +1,43 @@
+gnss_heading_bridge:
+  ros__parameters:
+    # INPUT: ublox_dgnss가 발행하는 RELPOSNED 토픽
+    input_topic: /mr02b/ubx_nav_rel_pos_ned
+
+    # OUTPUT: robot_localization이 받을 yaw-only IMU
+    output_imu_topic: /imu/gnss_heading
+    output_frame_id: gnss_mr_link
+
+    # DEBUG:
+    output_yaw_deg_topic: /gnss_heading/yaw_deg
+    output_valid_topic: /gnss_heading/valid
+
+    # --- 필수 유효성 조건 ---
+    require_gnss_fix_ok: true
+    require_diff_soln: true
+    require_rel_pos_valid: true
+    require_heading_valid: true
+
+    # RTK 상태: 1=float, 2=fixed (실전은 2 권장)
+    min_carr_soln: 1
+
+    # 아래는 환경에 따라 켜는 옵션 (기본 OFF) -> 이상치 막고 싶으면 true로 변환
+    reject_normalized: false
+
+    enable_baseline_gate: true
+    min_baseline_m: 0.3
+    max_baseline_m: 1.5
+
+    enable_acc_gate: true
+    max_acc_heading_deg: 3.0
+
+    # 장착 보정(안테나 베이스라인이 로봇 전방축과 안 맞을 때)
+    yaw_offset_deg: -90.0
+
+    # EKF sensor_timeout 대응: 마지막 값을 주기적으로 재발행
+    publish_rate_hz: 5.0
+    max_input_age_sec: 0.5
+    hold_last_when_invalid: true
+
+    # 공분산
+    roll_pitch_covariance: 1000000.0
+    min_yaw_std_deg: 0.2

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>localization</name>
+  <version>0.1.0</version>
+  <description>URC rover localization bringup (RSP + robot_localization + ZED/GNSS).</description>
+
+  <maintainer email="mingu3830@gmail.com">mingu02</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- C++ 노드 빌드/런타임 의존 -->
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>ublox_ubx_msgs</depend>
+
+  <!-- 런타임 의존 -->
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>zed_wrapper</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+

@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<robot name="urc_rover" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- ZED 매크로: zed_wrapper의 매크로 파일을 절대경로로 include -->
+  <xacro:include filename="$(find zed_wrapper)/urdf/zed_macro.urdf.xacro"/>
+
+  <!-- ZED 인스턴스 파라미터 (필요 시 모델명 조정: zed, zed2, zed2i 등) -->
+  <xacro:arg name="camera_name" default="zed"/>
+  <xacro:arg name="camera_model" default="zed2"/>
+
+  <!-- 로봇 기준 프레임 -->
+  <link name="base_link">
+
+  </link>
+
+  <!-- ZED 카메라 인스턴스 생성 -->
+<xacro:zed_camera name="$(arg camera_name)" model="$(arg camera_model)">
+  <gnss_origin/>
+</xacro:zed_camera>
+
+  <!-- ZED 카메라 프레임 0.323 -->
+  <joint name="zed_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="$(arg camera_name)_camera_link"/>
+    <origin xyz="0.25 0.000 0.052" rpy="0 0 0"/>
+  </joint>
+
+  <!-- GNSS 안테나 프레임 - mb00b -->
+  <link name="gnss_mb_link">
+
+  </link>
+
+  <joint name="mb_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="gnss_mb_link"/>
+    <origin xyz="0.03 -0.25 0.1296" rpy="0 0 0"/>
+  </joint>
+ 
+  <!-- GNSS 안테나 프레임 - mr02b -->
+  <link name="gnss_mr_link">
+
+  </link>
+
+  <joint name="mr_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="gnss_mr_link"/>
+    <origin xyz="0.03 0.25 0.1296" rpy="0 0 0"/>
+  </joint>
+</robot>
