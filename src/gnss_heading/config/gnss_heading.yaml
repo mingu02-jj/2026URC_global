@@ -31,7 +31,7 @@ gnss_heading_bridge:
     max_acc_heading_deg: 3.0
 
     # 장착 보정(안테나 베이스라인이 로봇 전방축과 안 맞을 때)
-    yaw_offset_deg: -90.0
+    yaw_offset_deg: -91.1907
 
     # EKF sensor_timeout 대응: 마지막 값을 주기적으로 재발행
     publish_rate_hz: 5.0

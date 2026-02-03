@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DiffDrive + 후진 금지(vx_min=0.0) + 실외 안정성 BT
+  - 1Hz replanning
+  - planner/controller 실패 시 costmap clear
+  - recovery: clear -> spin -> wait (BackUp 없음)
+  - 새 goal이 들어오면 recovery 중단(GoalUpdated)
+-->
+
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode name="NavigateWithReplanningAndRecoveryNoBackup" number_of_retries="6">
+
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="1.0">
+          <RecoveryNode name="ComputePathToPoseWithClear" number_of_retries="1">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap" service_name="/global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+
+        <RecoveryNode name="FollowPathWithClear" number_of_retries="1">
+          <FollowPath path="{path}" controller_id="FollowPath"/>
+          <ClearEntireCostmap name="ClearLocalCostmap" service_name="/local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+
+      <ReactiveFallback name="RecoveryFallbackNoBackup">
+        <!-- 새 goal이 들어오면 recovery 중단 -->
+        <GoalUpdated/>
+        <!-- Sequence는 자식들을 순차 실행(전부 성공해야 성공). 메모리 동작이 필요하면 SequenceWithMemory 사용 -->
+        <Sequence name="RecoveryActions">
+          <ClearEntireCostmap name="ClearGlobalCostmap_Recovery" service_name="/global_costmap/clear_entirely_global_costmap"/>
+          <ClearEntireCostmap name="ClearLocalCostmap_Recovery" service_name="/local_costmap/clear_entirely_local_costmap"/>
+          <Spin name="SpinRecovery" spin_dist="1.57"/>
+          <Wait name="WaitRecovery" wait_duration="2.0"/>
+        </Sequence>
+      </ReactiveFallback>
+
+    </RecoveryNode>
+  </BehaviorTree>
+</root>
+

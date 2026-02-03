@@ -2,6 +2,7 @@ navsat_transform_node:
   ros__parameters:
     frequency: 5.0
     delay: 0.0
+    transform_timeout: 0.1
 
     world_frame: map
     odom_frame: odom
@@ -9,7 +10,7 @@ navsat_transform_node:
     gps_frame: gnss_mb_link
 
     magnetic_declination_radians: 0.0
-    yaw_offset: 0.0
+    yaw_offset: 0.0206175
 
     zero_altitude: true
     publish_filtered_gps: true
@@ -20,4 +21,3 @@ navsat_transform_node:
 
     broadcast_utm_transform: false
     broadcast_utm_transform_as_parent_frame: false
-    transform_timeout: 0.05

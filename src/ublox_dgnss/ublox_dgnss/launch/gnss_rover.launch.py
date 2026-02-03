@@ -229,4 +229,3 @@ def generate_launch_description():
 
     return launch.LaunchDescription(args + [container_mb, container_mr])
 
-
